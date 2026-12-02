@@ -1,7 +1,7 @@
 // ==UserScript==
-// @name         Juan's Tube Cleaner
+// @name         Tube Cleaner Playback Speed Add-on
 // @namespace    jipumarino
-// @version      1.0.0
+// @version      1.0.1
 // @description  Add-on for Tube Cleaner: < and > change YouTube playback speed, with a short on-screen badge. Runs alongside the original.
 // @homepageURL  https://github.com/jipumarino/tube-cleaner
 // @match        https://www.youtube.com/*
@@ -9,8 +9,8 @@
 // @match        https://m.youtube.com/*
 // @run-at       document-start
 // @inject-into  page
-// @downloadURL  https://raw.githubusercontent.com/jipumarino/tube-cleaner/main/juans-tube-cleaner.user.js
-// @updateURL    https://raw.githubusercontent.com/jipumarino/tube-cleaner/main/juans-tube-cleaner.user.js
+// @downloadURL  https://raw.githubusercontent.com/jipumarino/tube-cleaner/main/tube-cleaner-speed-addon.user.js
+// @updateURL    https://raw.githubusercontent.com/jipumarino/tube-cleaner/main/tube-cleaner-speed-addon.user.js
 // ==/UserScript==
 
 (function () {
@@ -88,10 +88,10 @@
         var host = video.closest('#movie_player, .html5-video-player') || video.parentNode;
         if (!host) return;
         var small = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
-        var notice = host.querySelector('.juan-tc-speed-notice');
+        var notice = host.querySelector('.tc-speed-addon-notice');
         if (!notice) {
             notice = document.createElement('div');
-            notice.className = 'juan-tc-speed-notice';
+            notice.className = 'tc-speed-addon-notice';
             notice.style.cssText = 'position:absolute;left:50%;top:16px;transform:translateX(-50%);z-index:2147483647;' +
                 'padding:' + (small ? '7px 12px' : '9px 16px') + ';border-radius:9px;' +
                 'background:rgba(20,20,20,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);' +

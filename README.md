@@ -1,4 +1,4 @@
-# Juan's Tube Cleaner
+# Tube Cleaner Playback Speed Add-on
 
 A small add-on for [Tube Cleaner](https://github.com/0xCUB3/wBlock-userscripts/tree/main/packages/tube-cleaner) in wBlock. Keep the original enabled; this runs alongside it.
 
@@ -8,4 +8,4 @@ Tube Cleaner blocks page scripts from changing the video's speed, which can stop
 `<` / `>` shortcuts from working. This add-on handles those keys itself and writes the speed the same
 way Tube Cleaner does, so the original's speed memory still picks up the change.
 
-Install: https://raw.githubusercontent.com/jipumarino/tube-cleaner/main/juans-tube-cleaner.user.js
+Install: https://raw.githubusercontent.com/jipumarino/tube-cleaner/main/tube-cleaner-speed-addon.user.js
