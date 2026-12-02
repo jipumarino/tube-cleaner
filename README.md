@@ -1,13 +1,11 @@
 # Juan's Tube Cleaner
 
-[Tube Cleaner](https://github.com/0xCUB3/wBlock-userscripts/tree/main/packages/tube-cleaner) for wBlock, plus:
+A small add-on for [Tube Cleaner](https://github.com/0xCUB3/wBlock-userscripts/tree/main/packages/tube-cleaner) in wBlock. Keep the original enabled; this runs alongside it.
 
-- `<` / `>` change playback speed (0.25×–2×), with a short on-screen badge.
+- `<` / `>` change playback speed through YouTube's steps (0.25×–2×), with a short on-screen badge.
 
-Install: https://raw.githubusercontent.com/jipumarino/tube-cleaner/main/dist/tube-cleaner.user.js
+Tube Cleaner blocks page scripts from changing the video's speed, which can stop YouTube's own
+`<` / `>` shortcuts from working. This add-on handles those keys itself and writes the speed the same
+way Tube Cleaner does, so the original's speed memory still picks up the change.
 
-A daily GitHub Action rebuilds `dist/` from the latest upstream release with the patches in
-`build.mjs`. If upstream changes the code a patch depends on, the run fails instead of publishing
-a broken script; update the patch in `build.mjs` and push.
-
-When changing the patches without an upstream release, bump `PATCH_REVISION` so installed copies update.
+Install: https://raw.githubusercontent.com/jipumarino/tube-cleaner/main/juans-tube-cleaner.user.js
