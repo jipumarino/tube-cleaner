@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Tube Cleaner Playback Speed Add-on
 // @namespace    jipumarino
-// @version      1.0.2
+// @version      1.0.3
 // @description  Add-on for Tube Cleaner: < and > change YouTube playback speed, with a short on-screen badge. Runs alongside the original.
 // @homepageURL  https://github.com/jipumarino/tube-cleaner
 // @match        https://www.youtube.com/*
@@ -17,7 +17,7 @@
     'use strict';
 
     // The only speeds the keys step through.
-    var SPEED_STEPS = [1, 1.5, 2];
+    var SPEED_STEPS = [1, 1.5, 2, 3];
 
     // Tube Cleaner wraps the playbackRate setters and drops writes from page
     // script while it "locks" the active video. Its own writes go through the
