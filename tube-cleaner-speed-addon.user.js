@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Tube Cleaner Playback Speed Add-on
 // @namespace    jipumarino
-// @version      1.0.1
+// @version      1.0.2
 // @description  Add-on for Tube Cleaner: < and > change YouTube playback speed, with a short on-screen badge. Runs alongside the original.
 // @homepageURL  https://github.com/jipumarino/tube-cleaner
 // @match        https://www.youtube.com/*
@@ -16,8 +16,8 @@
 (function () {
     'use strict';
 
-    // YouTube's speed steps.
-    var SPEED_STEPS = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
+    // The only speeds the keys step through.
+    var SPEED_STEPS = [1, 1.5, 2];
 
     // Tube Cleaner wraps the playbackRate setters and drops writes from page
     // script while it "locks" the active video. Its own writes go through the
@@ -84,7 +84,7 @@
     // presses so holding a key just updates the label.
     var noticeTimers = null;
 
-    function showNotice(video, rate, atLimit) {
+    function showNotice(video, rate, limit) {
         var host = video.closest('#movie_player, .html5-video-player') || video.parentNode;
         if (!host) return;
         var small = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
@@ -100,7 +100,7 @@
                 'pointer-events:none;opacity:0;transition:opacity .2s';
             host.appendChild(notice);
         }
-        notice.textContent = rate + '×' + (atLimit ? (rate >= 1 ? ' (max)' : ' (min)') : '');
+        notice.textContent = rate + '×' + (limit ? ' (' + limit + ')' : '');
         // Force a reflow so a fresh badge fades in rather than popping.
         void notice.offsetWidth;
         notice.style.opacity = '1';
@@ -120,7 +120,7 @@
             for (var j = SPEED_STEPS.length - 1; j >= 0; j--) { if (SPEED_STEPS[j] < rate - 1e-6) { next = SPEED_STEPS[j]; break; } }
         }
         if (next !== rate) setRate(video, next);
-        showNotice(video, next, next === rate);
+        showNotice(video, next, next === rate ? (direction > 0 ? 'max' : 'min') : '');
     }
 
     // Capture on window runs before Tube Cleaner's and YouTube's document
