@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         Tube Cleaner Playback Speed Add-on
 // @namespace    jipumarino
-// @version      1.0.4
-// @description  Add-on for Tube Cleaner: < and > change YouTube playback speed, with a short on-screen badge. Runs alongside the original.
+// @version      1.1.0
+// @description  Add-on for Tube Cleaner: < and > step YouTube playback speed through 1x/1.25x/1.5x/2x, , and . toggle 1x/2x, with a short on-screen badge. Runs alongside the original.
 // @homepageURL  https://github.com/jipumarino/tube-cleaner
 // @match        https://www.youtube.com/*
 // @match        https://youtube.com/*
@@ -16,8 +16,8 @@
 (function () {
     'use strict';
 
-    // The only speeds the keys step through.
-    var SPEED_STEPS = [1, 2];
+    // The speeds < and > step through.
+    var SPEED_STEPS = [1, 1.25, 1.5, 2];
 
     // Tube Cleaner wraps the playbackRate setters and drops writes from page
     // script while it "locks" the active video. Its own writes go through the
@@ -123,18 +123,27 @@
         showNotice(video, next, next === rate ? (direction > 0 ? 'max' : 'min') : '');
     }
 
+    // , and . flip between 1x and 2x: 1x goes to 2x, anything else back to 1x.
+    function toggle(video) {
+        var rate = Number(video.playbackRate) || 1;
+        var next = Math.abs(rate - 1) < 1e-6 ? 2 : 1;
+        setRate(video, next);
+        showNotice(video, next, '');
+    }
+
     // Capture on window runs before Tube Cleaner's and YouTube's document
     // listeners; stopping the event there keeps YouTube from also stepping
     // the speed, so one press is always exactly one step.
     window.addEventListener('keydown', function (event) {
         if (event.ctrlKey || event.metaKey || event.altKey) return;
-        var faster = event.key === '>';
-        if (!faster && event.key !== '<') return;
+        var key = event.key;
+        if (key !== '<' && key !== '>' && key !== ',' && key !== '.') return;
         if (isTypingTarget(event.target)) return;
         var video = currentVideo();
         if (!video) return;
         event.preventDefault();
         event.stopImmediatePropagation();
-        step(video, faster ? 1 : -1);
+        if (key === ',' || key === '.') toggle(video);
+        else step(video, key === '>' ? 1 : -1);
     }, true);
 })();
